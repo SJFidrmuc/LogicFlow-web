@@ -72,7 +72,7 @@ Doménu nejde mít současně na Google Sites a na GitHubu – záznam CNAME pro
 
 ### Co je potřeba doplnit
 
-- odkazy na Formuláře Google (`https://forms.gle/DOPLNIT` v `knihovna.md` a `o-projektu/_index.md`),
+- odkaz na kontaktní formulář Google (`https://forms.gle/DOPLNIT` v `o-projektu/_index.md`; formulář pro příspěvky do knihovny je doplněný),
 - stránku na Ko-fi (`https://ko-fi.com/DOPLNIT` v `o-projektu/podporit*.md`) a obrázek QR platby do `static/obrazky/`,
 - volitelně okamžitá obnova webu po vydání: v repozitářích LogicFlow a LogicFlow-obvody krok, který pošle `repository_dispatch` typu `obnovit-web` (potřebuje token s právem na tento repozitář). Bez něj se web obnoví nejpozději do druhého dne.
 

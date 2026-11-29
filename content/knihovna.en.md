@@ -14,4 +14,4 @@ The library is built by teachers and students. Circuits are licensed under [CC B
 
 ## Contribute your circuit
 
-Send a pull request to [LogicFlow-obvody on GitHub](https://github.com/SJFidrmuc/LogicFlow-obvody) – the [contributing guide](https://github.com/SJFidrmuc/LogicFlow-obvody/blob/main/CONTRIBUTING.md) explains the folder layout and the automatic check.
+Fill in the [submission form](https://forms.gle/pyyYNTCXGEdbZDmX9) (in Czech, requires a Google account) and attach your `.logicflow` file, or send a pull request to [LogicFlow-obvody on GitHub](https://github.com/SJFidrmuc/LogicFlow-obvody) – the [contributing guide](https://github.com/SJFidrmuc/LogicFlow-obvody/blob/main/CONTRIBUTING.md) explains the folder layout and the automatic check.

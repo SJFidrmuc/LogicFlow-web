@@ -20,7 +20,7 @@ Máte povedený obvod nebo úlohu? Pošlete ji do knihovny. Každý příspěvek
 2. Vyplňte formulář a přiložte soubor `.logicflow`. Formulář vyžaduje přihlášení účtem Google (školní stačí). Bez účtu Google pošlete obvod e-mailem.
 3. Po schválení se obvod objeví v knihovně s vaším jménem.
 
-{{ tlacitko(text="Poslat obvod formulářem", odkaz="https://forms.gle/DOPLNIT") }}
+{{ tlacitko(text="Poslat obvod formulářem", odkaz="https://forms.gle/pyyYNTCXGEdbZDmX9") }}
 
 Programujete? Obvod můžete přidat i pull requestem na GitHubu, postup je v [návodu pro přispěvatele](https://github.com/SJFidrmuc/LogicFlow-obvody/blob/main/CONTRIBUTING.md). Kontrola na GitHubu sama ověří, že se obvod otevře a nekmitá.
 
