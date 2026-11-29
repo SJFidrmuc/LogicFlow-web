@@ -1,0 +1,5 @@
+{#- Obrázek přes celou šířku textu. Použití: {{ obrazek(soubor="snimek-navrh.png", alt="…", popisek="…") }} -#}
+<figure class="obrazek{% if siroky %} siroky{% endif %}">
+  <img src="{{ get_url(path='obrazky/' ~ soubor) }}" alt="{{ alt }}" loading="lazy">
+  {%- if popisek %}<figcaption>{{ popisek }}</figcaption>{% endif %}
+</figure>

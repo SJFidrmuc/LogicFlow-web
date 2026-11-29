@@ -1,0 +1,29 @@
+{# Údaje o nejnovějším vydání z data/vydani.json (soubor stahuje workflow při sestavení). #}
+{% macro verze(vydani) -%}
+  {%- if vydani and vydani.tag_name -%}
+    {{ vydani.tag_name | trim_start_matches(pat="LogicFlow-") | trim_start_matches(pat="v.") | trim_start_matches(pat="v") }}
+  {%- endif -%}
+{%- endmacro verze %}
+
+{% macro datum(vydani, lang) -%}
+  {%- if vydani and vydani.published_at -%}
+    {%- if lang == "en" -%}{{ vydani.published_at | date(format="%B %-d, %Y") }}{%- else -%}{{ vydani.published_at | date(format="%-d. %-m. %Y") }}{%- endif -%}
+  {%- endif -%}
+{%- endmacro datum %}
+
+{% macro banner(nadpis, podnadpis="") -%}
+<section class="banner">
+  <div class="obal">
+    <h1>{{ nadpis }}</h1>
+    {%- if podnadpis %}<p>{{ podnadpis }}</p>{% endif %}
+  </div>
+</section>
+{%- endmacro banner %}
+
+{% macro vyzva(lang) -%}
+<section class="vyzva-dole">
+  <div class="obal">
+    <a class="tlacitko" href="{{ get_url(path='@/stahnout.md', lang=lang) }}">{{ trans(key="stahnout_lf", lang=lang) }}</a>
+  </div>
+</section>
+{%- endmacro vyzva %}

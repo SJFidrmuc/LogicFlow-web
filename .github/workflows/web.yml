@@ -1,0 +1,101 @@
+# Sestaví web www.logicflow-sim.cz a zveřejní ho na GitHub Pages.
+# Při sestavení se doplní aktuální údaje z repozitářů programu a knihovny obvodů:
+#   - nejnovější vydání (tlačítko a tabulka na stránce Stáhnout, číslo verze na Úvodu),
+#   - plán a novinky z CHANGELOG.md programu (stránka Vývoj),
+#   - katalog a soubory obvodů z LogicFlow-obvody (stránka Knihovna obvodů),
+#   - nápověda HTML z posledního vydání (www.logicflow-sim.cz/napoveda/).
+name: Web
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  # Repozitáře LogicFlow a LogicFlow-obvody mohou web obnovit hned po vydání nebo po změně knihovny.
+  repository_dispatch:
+    types: [obnovit-web]
+  # Pojistka: jednou denně, kdyby se dispatch nepovedl.
+  schedule:
+    - cron: "23 4 * * *"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  ZOLA_VERSION: "0.21.0"
+
+jobs:
+  sestaveni:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Knihovna obvodů
+        uses: actions/checkout@v4
+        with:
+          repository: SJFidrmuc/LogicFlow-obvody
+          path: obvody
+
+      - name: Přehled změn programu
+        uses: actions/checkout@v4
+        with:
+          repository: SJFidrmuc/LogicFlow
+          path: externi/logicflow
+          sparse-checkout: |
+            CHANGELOG.md
+            CHANGELOG.en.md
+          sparse-checkout-cone-mode: false
+
+      - name: Data pro stránky
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 nastroje/zmeny.py externi/logicflow data
+          gh api repos/SJFidrmuc/LogicFlow/releases/latest > data/vydani.json
+          mkdir -p static/knihovna
+          cp -r obvody/obvody static/knihovna/
+          find static/knihovna \( -name '*.toml' -o -name 'README.md' \) -delete
+
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: zola@${{ env.ZOLA_VERSION }}
+
+      - name: Sestavení webu
+        run: zola build
+
+      - name: Nápověda z posledního vydání
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release download -R SJFidrmuc/LogicFlow --pattern '*-napoveda-html.zip' -D /tmp/napoveda; then
+            unzip -q /tmp/napoveda/*.zip -d /tmp/napoveda
+            mkdir -p public/napoveda
+            cp -r /tmp/napoveda/LogicFlow-*-napoveda-html/. public/napoveda/
+          else
+            echo "::warning::Poslední vydání nemá nápovědu HTML – odkaz Nápověda povede jinam."
+          fi
+
+      - name: Kontrola odkazů uvnitř webu
+        run: zola check --skip-external-links
+
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
+        with:
+          path: public
+
+  zverejneni:
+    if: github.event_name != 'pull_request'
+    needs: sestaveni
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.nasazeni.outputs.page_url }}
+    steps:
+      - id: nasazeni
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,5 @@
+{#- Zvýrazněný rámeček. Použití: {% poznamka(nadpis="…") %} text {% end %} -#}
+<aside class="poznamka{% if druh %} {{ druh }}{% endif %}">
+  {%- if nadpis %}<h3>{{ nadpis }}</h3>{% endif %}
+  {{ body | markdown | safe }}
+</aside>

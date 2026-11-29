@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block telo_trida %}uvod{% endblock %}
+{% block obsah %}
+{%- set vydani = load_data(path="data/vydani.json", required=false) -%}
+{%- set x = section.extra -%}
+<section class="hrdina">
+  <div class="obal">
+    <div class="hrdina-text">
+      <h1>LogicFlow</h1>
+      <p class="podnadpis">{{ x.podnadpis }}</p>
+      <p class="perex">{{ x.perex }}</p>
+      <p class="tlacitka">
+        <a class="tlacitko" href="{{ get_url(path='@/stahnout.md', lang=lang) }}">{{ trans(key="stahnout", lang=lang) }}</a>
+        <a class="tlacitko tlacitko-obrys" href="{{ get_url(path='@/funkce.md', lang=lang) }}">{{ trans(key="co_umi", lang=lang) }}</a>
+      </p>
+      <p class="drobne">
+        {%- set v = m::verze(vydani=vydani) %}
+        {%- if v %}{{ trans(key="verze", lang=lang) }} {{ v }} · {% endif %}{{ trans(key="vyvoj_pozn", lang=lang) }} {{ x.verze_1_0 | default(value=config.extra.verze_1_0) }}.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="snimek-hlavni">
+  <div class="obal">
+    <figure>
+      <img src="{{ get_url(path='obrazky/' ~ x.snimek) }}" alt="{{ x.snimek_alt }}" width="1336" height="856">
+      <figcaption>{{ x.snimek_popisek }}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sekce">
+  <div class="obal">
+    <h2>{{ x.prednosti_nadpis }}</h2>
+    <div class="karty">
+      {%- for k in x.prednosti %}
+      <div class="karta">
+        <img src="{{ get_url(path='obrazky/ikona-' ~ k.ikona ~ '.png') }}" alt="" width="64" height="64">
+        <h3>{{ k.nadpis }}</h3>
+        <p>{{ k.text }}</p>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sekce tmava">
+  <div class="obal">
+    <h2>{{ x.kroky_nadpis }}</h2>
+    <ol class="kroky">
+      {%- for k in x.kroky %}
+      <li><strong>{{ k.nadpis }}</strong> {{ k.text }}</li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="sekce">
+  <div class="obal">
+    <h2>{{ x.pro_koho_nadpis }}</h2>
+    <div class="sloupce">
+      {%- for k in x.pro_koho %}
+      <div>
+        <h3>{{ k.nadpis }}</h3>
+        <p>{{ k.text }}{% if k.odkaz %} <a href="{{ get_url(path='@/' ~ k.odkaz, lang=lang) }}">{{ k.odkaz_text }} →</a>{% endif %}</p>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="vyzva">
+  <div class="obal">
+    <h2>{{ x.vyzva_nadpis }}</h2>
+    <p>{{ x.vyzva_text }}</p>
+    <a class="tlacitko" href="{{ get_url(path='@/stahnout.md', lang=lang) }}">{{ trans(key="stahnout_lf", lang=lang) }}</a>
+    {%- if x.vyzva_podpora %}
+    <p class="drobne podpora"><a href="{{ get_url(path='@/o-projektu/podporit.md', lang=lang) }}">{{ x.vyzva_podpora }}</a></p>
+    {%- endif %}
+  </div>
+</section>
+{{ section.content | safe }}
+{% endblock %}

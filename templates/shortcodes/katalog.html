@@ -1,0 +1,20 @@
+{#- Katalog obvodů z repozitáře LogicFlow-obvody. Workflow ho naklonuje do složky obvody/ a soubory obvodů
+    zkopíruje do static/knihovna/, aby se stahovaly přímo z webu. -#}
+{%- set katalog = load_data(path="obvody/KATALOG.md", format="plain", required=false) -%}
+{%- if katalog -%}
+  {%- set gh = "https://github.com/" ~ config.extra.repo_obvody ~ "/blob/main/" -%}
+  {#- Úvodní odstavec katalogu (počet a licence) vynecháme, licenci uvádí stránka. -#}
+  {%- set casti = katalog | split(pat="
+## ") | slice(start=1) | join(sep="
+## ") -%}
+  {%- set obsah = "## " ~ casti
+      | replace(from="](obvody/", to="](/knihovna/obvody/")
+      | replace(from="](LICENSE)", to="](" ~ gh ~ "LICENSE)")
+      | replace(from="](CONTRIBUTING.md)", to="](" ~ gh ~ "CONTRIBUTING.md)")
+      | replace(from="## ", to="### ") -%}
+<div class="katalog">
+{{ obsah | markdown | safe }}
+</div>
+{%- else -%}
+<p><a href="https://github.com/{{ config.extra.repo_obvody }}/blob/main/KATALOG.md">Katalog obvodů na GitHubu</a></p>
+{%- endif -%}

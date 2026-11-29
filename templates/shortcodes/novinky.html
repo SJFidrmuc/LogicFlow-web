@@ -1,0 +1,14 @@
+{#- Novinky vydaných verzí z přehledu změn programu. Nejnovější verze je rozbalená, starší jsou sbalené.
+    Parametr pocet omezí počet zobrazených verzí. -#}
+{%- set z = load_data(path="data/zmeny." ~ lang ~ ".json", required=false) -%}
+{%- if z -%}
+<div class="novinky">
+{%- for v in z.vydane | slice(end=pocet | default(value=20)) %}
+  <details{% if loop.first %} open{% endif %}>
+    <summary><strong>{{ v.verze }}</strong> <span>{% if lang == "en" %}{{ v.datum }}{% else %}{{ v.datum | date(format="%-d. %-m. %Y") }}{% endif %}</span></summary>
+    {{ v.text | markdown | safe }}
+    {%- if v.odkaz %}<p class="drobne"><a href="{{ v.odkaz }}">{% if lang == "en" %}Release on GitHub{% else %}Vydání na GitHubu{% endif %} →</a></p>{% endif %}
+  </details>
+{%- endfor %}
+</div>
+{%- endif -%}

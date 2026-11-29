@@ -1,0 +1,7 @@
+{#- Karta do mřížky. Mřížku tvoří <div class="karty"> … </div> kolem karet.
+    Použití: {% karta(nadpis="Zdarma", ikona="zdarma") %} text {% end %} -#}
+<div class="karta">
+  {%- if ikona %}<img src="{{ get_url(path='obrazky/ikona-' ~ ikona ~ '.png') }}" alt="" width="64" height="64">{% endif %}
+  <h3>{{ nadpis }}</h3>
+  {{ body | markdown | safe }}
+</div>

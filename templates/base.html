@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+{%- set lang_cur = lang | default(value=config.default_language) -%}
+{%- if page -%}{%- set aktualni = page -%}{%- elif section -%}{%- set aktualni = section -%}{%- endif -%}
+<html lang="{{ lang_cur }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- if aktualni and aktualni.title and aktualni.path != "/" and aktualni.path != "/en/" %}
+  <title>{{ aktualni.title }} · LogicFlow</title>
+  {%- else %}
+  <title>LogicFlow – {{ trans(key="popis", lang=lang_cur) | split(pat=".") | first }}</title>
+  {%- endif %}
+  <meta name="description" content="{% if aktualni and aktualni.description %}{{ aktualni.description }}{% else %}{{ trans(key="popis", lang=lang_cur) }}{% endif %}">
+  <link rel="icon" type="image/png" href="{{ get_url(path='favicon.png') }}">
+  <link rel="stylesheet" href="{{ get_url(path='css/logicflow.css', cachebust=true) }}">
+  <meta property="og:title" content="{% if aktualni and aktualni.title %}{{ aktualni.title }}{% else %}LogicFlow{% endif %}">
+  <meta property="og:description" content="{{ trans(key='popis', lang=lang_cur) }}">
+  <meta property="og:image" content="{{ get_url(path='obrazky/obrazek-pro-sdileni.png') }}">
+  <meta property="og:type" content="website">
+  {%- if aktualni %}{% for t in aktualni.translations %}
+  <link rel="alternate" hreflang="{{ t.lang }}" href="{{ t.permalink }}">
+  {%- endfor %}{% endif %}
+</head>
+<body class="{% block telo_trida %}podstranka{% endblock %}">
+<header class="zahlavi">
+  <div class="obal zahlavi-obsah">
+    <a class="logo" href="{{ get_url(path='@/_index.md', lang=lang_cur) }}">
+      <img src="{{ get_url(path='obrazky/logo-zahlavi-tmave.png') }}" alt="LogicFlow" width="175" height="40">
+    </a>
+    <input type="checkbox" id="menu-prepinac" class="menu-prepinac" aria-hidden="true">
+    <label for="menu-prepinac" class="menu-tlacitko">{{ trans(key="menu", lang=lang_cur) }}</label>
+    <nav class="menu" aria-label="{{ trans(key='menu', lang=lang_cur) }}">
+      {%- for polozka in config.extra.menu[lang_cur] %}
+        {%- if polozka.stranka %}
+          {%- set odkaz = get_url(path="@/" ~ polozka.stranka, lang=lang_cur) %}
+        {%- else %}
+          {%- set odkaz = polozka.url %}
+        {%- endif %}
+        {%- set aktivni = aktualni and aktualni.permalink == odkaz %}
+      <a href="{{ odkaz | safe }}"{% if aktivni %} class="aktivni" aria-current="page"{% endif %}>{{ polozka.nazev }}</a>
+      {%- endfor %}
+      {%- if lang_cur == "en" %}{% set jiny_lang = "cs" %}{% else %}{% set jiny_lang = "en" %}{% endif %}
+      {%- set jiny_odkaz = get_url(path="@/_index.md", lang=jiny_lang) %}
+      {%- if aktualni %}{% for t in aktualni.translations %}{% if t.lang == jiny_lang %}{% set_global jiny_odkaz = t.permalink %}{% endif %}{% endfor %}{% endif %}
+      <a class="jazyk" href="{{ jiny_odkaz | safe }}" hreflang="{{ jiny_lang }}" title="{{ trans(key='jazyk_jiny', lang=lang_cur) }}">{{ trans(key="jazyk_jiny_kod", lang=lang_cur) }}</a>
+    </nav>
+  </div>
+</header>
+
+<main id="obsah">
+{% block obsah %}{% endblock %}
+</main>
+
+<footer class="paticka">
+  <div class="obal paticka-obsah">
+    <div>
+      <img src="{{ get_url(path='obrazky/logo-zahlavi-tmave.png') }}" alt="LogicFlow" width="140" height="32">
+      <p>{{ trans(key="paticka", lang=lang_cur) }} · © {{ config.extra.rok }} {{ config.extra.autor }} · MIT</p>
+    </div>
+    <p class="paticka-odkazy">
+      <a href="https://github.com/{{ config.extra.repo }}">{{ trans(key="zdroj", lang=lang_cur) }}</a>
+      · <a href="{{ get_url(path='@/o-projektu/podporit.md', lang=lang_cur) }}">{{ trans(key="podporit", lang=lang_cur) }}</a>
+      {%- if page and page.relative_path %}
+      · <a href="https://github.com/SJFidrmuc/LogicFlow-web/edit/main/content/{{ page.relative_path }}">{{ trans(key="upravit", lang=lang_cur) }}</a>
+      {%- endif %}
+    </p>
+  </div>
+</footer>
+<script src="{{ get_url(path='js/logicflow.js', cachebust=true) }}" defer></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{#- Sekce s ikonou v nadpisu, textem a volitelným snímkem. Snímky se střídají vlevo a vpravo.
+    Použití: {% funkce(nadpis="Simulace", ikona="simulace", obrazek="snimek-simulace.png", alt="…") %} text v Markdownu {% end %} -#}
+<section class="funkce{% if obrazek %} s-obrazkem{% endif %}">
+  <div class="funkce-text">
+    <h2>{% if ikona %}<img src="{{ get_url(path='obrazky/ikona-' ~ ikona ~ '.png') }}" alt="" width="40" height="40">{% endif %}{{ nadpis }}</h2>
+    {{ body | markdown | safe }}
+  </div>
+  {%- if obrazek %}
+  <figure class="funkce-obrazek"><img src="{{ get_url(path='obrazky/' ~ obrazek) }}" alt="{{ alt | default(value='') }}" loading="lazy"></figure>
+  {%- endif %}
+</section>

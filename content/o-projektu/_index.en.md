@@ -1,0 +1,13 @@
++++
+title = "About"
+description = "Who develops LogicFlow, why, the MIT licence and contact."
+[extra]
+nadpis = "About LogicFlow"
+podnadpis = "A modern successor to DigitalWorks, made by a teacher"
++++
+
+LogicFlow is developed by **Mgr. Stanislav Jan Fidrmuc**, who teaches electrical engineering at a secondary school in Brno, Czech Republic. It started as a modern successor to DigitalWorks: free, with European symbols, a Blender-style interface and features up to memories and programmable logic.
+
+LogicFlow is open source under the MIT licence. The [source code is on GitHub](https://github.com/SJFidrmuc/LogicFlow); it is written in Rust with egui.
+
+Personal website: [www.sjfidrmuc.cz](https://www.sjfidrmuc.cz) · ORCID: [0009-0002-2356-0935](https://orcid.org/0009-0002-2356-0935)

@@ -1,0 +1,29 @@
+{#- Tabulka souborů nejnovějšího vydání. Údaje stahuje workflow do data/vydani.json při každém sestavení,
+    takže stránku po vydání nové verze není potřeba upravovat. Skript static/js/logicflow.js zvýrazní systém návštěvníka. -#}
+{%- import "macros.html" as m -%}
+{%- set vydani = load_data(path="data/vydani.json", required=false) -%}
+{%- if lang == "en" -%}
+  {%- set systemy = ["windows-x64|Windows (standard PC)","windows-arm64|Windows on ARM","macos-arm64|macOS (Apple M1 and newer)","macos-x64|macOS (Intel)","linux-x64|Linux (PC)","raspberry-pi-arm64|Raspberry Pi 4 and 5 (64-bit Raspberry Pi OS)"] -%}
+{%- else -%}
+  {%- set systemy = ["windows-x64|Windows (běžné PC)","windows-arm64|Windows na procesoru ARM","macos-arm64|macOS (Apple M1 a novější)","macos-x64|macOS (Intel)","linux-x64|Linux (PC)","raspberry-pi-arm64|Raspberry Pi 4 a 5 (64bitový Raspberry Pi OS)"] -%}
+{%- endif -%}
+<div class="stahnout" data-text-pro="{{ trans(key='stahnout_pro', lang=lang) }}">
+{%- if vydani and vydani.assets %}
+  <p class="stahnout-verze">LogicFlow {{ m::verze(vydani=vydani) }} · {{ trans(key="vydana", lang=lang) }} {{ m::datum(vydani=vydani, lang=lang) }}</p>
+  <p class="tlacitka"><a class="tlacitko velke" id="stahnout-hlavni" href="https://github.com/{{ config.extra.repo }}/releases/latest">{{ trans(key="stahnout_lf", lang=lang) }}</a></p>
+  <p class="drobne" id="stahnout-tip">{{ trans(key="jiny_system", lang=lang) }}</p>
+  <table class="tabulka">
+    <thead><tr><th>{{ trans(key="system", lang=lang) }}</th><th>{{ trans(key="soubor", lang=lang) }}</th><th class="vpravo">{{ trans(key="velikost", lang=lang) }}</th></tr></thead>
+    <tbody>
+    {%- for radek in systemy %}{% set s = radek | split(pat="|") %}
+      {%- for a in vydani.assets %}{% if a.name is containing(s.0 ~ ".") %}
+      <tr data-system="{{ s.0 }}"><td>{{ s.1 }}</td><td><a href="{{ a.browser_download_url }}">{{ a.name }}</a></td>{%- set mb = (a.size / 1048576) | round(precision=1) | as_str %}<td class="vpravo">{% if lang == "en" %}{{ mb }}{% else %}{{ mb | replace(from=".", to=",") }}{% endif %} MB</td></tr>
+      {%- endif %}{% endfor %}
+    {%- endfor %}
+    </tbody>
+  </table>
+{%- else %}
+  <p class="tlacitka"><a class="tlacitko velke" href="https://github.com/{{ config.extra.repo }}/releases/latest">{{ trans(key="stahnout_lf", lang=lang) }}</a></p>
+{%- endif %}
+  <p class="drobne">{{ trans(key="vsechna_vydani", lang=lang) }}: <a href="https://github.com/{{ config.extra.repo }}/releases">GitHub Releases</a></p>
+</div>

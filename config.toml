@@ -1,0 +1,121 @@
+# Web LogicFlow – www.logicflow-sim.cz
+# Sestavení: zola build (výstup ve složce public/), náhled: zola serve
+
+base_url = "https://www.logicflow-sim.cz"
+title = "LogicFlow"
+description = "Simulátor logických obvodů pro výuku číslicové techniky. Česky, zdarma, bez instalace."
+default_language = "cs"
+compile_sass = false
+build_search_index = false
+generate_sitemap = true
+
+# Texty šablon (čeština). Anglické jsou v [languages.en.translations].
+[translations]
+popis = "Simulátor logických obvodů pro výuku číslicové techniky. Česky, zdarma, bez instalace."
+stahnout = "Stáhnout zdarma"
+stahnout_lf = "Stáhnout LogicFlow"
+co_umi = "Co LogicFlow umí"
+jazyk_jiny = "English"
+jazyk_jiny_kod = "EN"
+paticka = "simulátor logických obvodů pro výuku"
+zdroj = "zdrojový kód na GitHubu"
+podporit = "Podpořit projekt"
+upravit = "Upravit tuto stránku"
+menu = "Nabídka"
+verze = "Aktuální verze"
+vydana = "vydána"
+vyvoj_pozn = "program je ve vývoji, verze pro výuku 1.0 vyjde"
+system = "Systém"
+soubor = "Soubor"
+velikost = "Velikost"
+vsechna_vydani = "Všechna vydání a poznámky k nim"
+stahnout_pro = "Stáhnout pro"
+jiny_system = "Jiný systém? Vyber soubor v tabulce."
+
+[markdown]
+smart_punctuation = false
+external_links_target_blank = true
+external_links_no_referrer = false
+
+[languages.en]
+title = "LogicFlow"
+description = "Logic circuit simulator for teaching digital electronics. Free, open source, no installation."
+build_search_index = false
+
+[languages.en.translations]
+popis = "Logic circuit simulator for teaching digital electronics. Free, open source, no installation."
+stahnout = "Download for free"
+stahnout_lf = "Download LogicFlow"
+co_umi = "What LogicFlow can do"
+jazyk_jiny = "Česky"
+jazyk_jiny_kod = "CZ"
+paticka = "logic circuit simulator for teaching"
+zdroj = "source code on GitHub"
+podporit = "Support the project"
+upravit = "Edit this page"
+menu = "Menu"
+verze = "Current version"
+vydana = "released"
+vyvoj_pozn = "under development, version 1.0 for classroom use is planned for"
+system = "System"
+soubor = "File"
+velikost = "Size"
+vsechna_vydani = "All releases and release notes"
+stahnout_pro = "Download for"
+jiny_system = "Another system? Pick the file in the table."
+
+[extra]
+repo = "SJFidrmuc/LogicFlow"
+repo_obvody = "SJFidrmuc/LogicFlow-obvody"
+autor = "Mgr. Stanislav Jan Fidrmuc"
+rok = "2026"
+# Verze pro výuku (zobrazuje se na úvodní stránce)
+verze_1_0 = "září 2027"
+
+# Navigace. Položka má buď "stranka" (cesta k souboru v content/), nebo "url".
+[[extra.menu.cs]]
+nazev = "Úvod"
+stranka = "_index.md"
+[[extra.menu.cs]]
+nazev = "Funkce"
+stranka = "funkce.md"
+[[extra.menu.cs]]
+nazev = "Stáhnout"
+stranka = "stahnout.md"
+[[extra.menu.cs]]
+nazev = "Nápověda"
+url = "/napoveda/"
+[[extra.menu.cs]]
+nazev = "Knihovna obvodů"
+stranka = "knihovna.md"
+[[extra.menu.cs]]
+nazev = "Pro učitele"
+stranka = "pro-ucitele.md"
+[[extra.menu.cs]]
+nazev = "Vývoj"
+stranka = "vyvoj.md"
+[[extra.menu.cs]]
+nazev = "O projektu"
+stranka = "o-projektu/_index.md"
+
+[[extra.menu.en]]
+nazev = "Home"
+stranka = "_index.md"
+[[extra.menu.en]]
+nazev = "Features"
+stranka = "funkce.md"
+[[extra.menu.en]]
+nazev = "Download"
+stranka = "stahnout.md"
+[[extra.menu.en]]
+nazev = "Help"
+url = "/napoveda/en/"
+[[extra.menu.en]]
+nazev = "Circuit library"
+stranka = "knihovna.md"
+[[extra.menu.en]]
+nazev = "Development"
+stranka = "vyvoj.md"
+[[extra.menu.en]]
+nazev = "About"
+stranka = "o-projektu/_index.md"

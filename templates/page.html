@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block obsah %}
+{{ m::banner(nadpis=page.extra.nadpis | default(value=page.title), podnadpis=page.extra.podnadpis | default(value="")) }}
+<div class="obal text">
+{{ page.content | safe }}
+</div>
+{% if not page.extra.bez_vyzvy %}{{ m::vyzva(lang=lang) }}{% endif %}
+{% endblock %}

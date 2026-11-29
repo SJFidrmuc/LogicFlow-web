@@ -1,0 +1,29 @@
+{#- Plán vývoje jako časová osa. Údaje jsou z přehledu změn programu (CHANGELOG.md, sekce Plán dalších verzí),
+    které workflow převede nástrojem nastroje/zmeny.py do data/zmeny.<jazyk>.json. Obrázek plánu se tak nemusí překreslovat. -#}
+{%- set z = load_data(path="data/zmeny." ~ lang ~ ".json", required=false) -%}
+{%- if z -%}
+{%- set hotove = [] -%}
+{%- for v in z.vydane | reverse -%}
+  {%- set hlavni = v.verze | split(pat=".") | slice(end=2) | join(sep=".") -%}
+  {%- if hlavni != "0.0" and hlavni not in hotove %}{% set_global hotove = hotove | concat(with=hlavni) %}{% endif -%}
+{%- endfor -%}
+<div class="osa">
+  {%- for h in hotove %}
+  <div class="osa-bod hotovo"><span class="osa-verze">{{ h }}</span><span class="osa-stav">{% if lang == "en" %}released{% else %}vydáno{% endif %}</span></div>
+  {%- endfor %}
+  {%- for p in z.plan %}{% if p.verze is matching("^\d") %}
+  <div class="osa-bod{% if loop.first %} dalsi{% endif %}{% if p.verze == '1.0' %} cil{% endif %}"><span class="osa-verze">{{ p.verze }}</span><span class="osa-stav">{{ p.termin }}</span></div>
+  {%- endif %}{% endfor %}
+</div>
+<div class="plan">
+  {%- for p in z.plan %}
+  <section class="plan-milnik{% if loop.first %} dalsi{% endif %}">
+    <h3>{% if p.verze is matching("^\d") %}{% if lang == "en" %}Version{% else %}Verze{% endif %} {% endif %}{{ p.verze }}{% if p.termin %} <span>{{ p.termin }}</span>{% endif %}</h3>
+    <ul>{% for i in p.polozky %}<li>{{ i | markdown(inline=true) | safe }}</li>{% endfor %}</ul>
+  </section>
+  {%- endfor %}
+</div>
+<p class="drobne">{{ z.plan_uvod }}</p>
+{%- else -%}
+<p><a href="https://github.com/{{ config.extra.repo }}/blob/main/CHANGELOG.md">CHANGELOG.md</a></p>
+{%- endif -%}

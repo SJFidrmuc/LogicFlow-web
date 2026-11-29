@@ -1,0 +1,8 @@
+{#- Tlačítko. odkaz je cesta ke stránce ("stahnout.md") nebo celá adresa.
+    Použití: {{ tlacitko(text="Stáhnout", odkaz="stahnout.md") }}, obrys=true pro světlé tlačítko -#}
+{%- if odkaz is starting_with("http") or odkaz is starting_with("/") or odkaz is starting_with("mailto:") -%}
+  {%- set url = odkaz -%}
+{%- else -%}
+  {%- set url = get_url(path="@/" ~ odkaz, lang=lang) -%}
+{%- endif -%}
+<p class="tlacitka"><a class="tlacitko{% if obrys %} tlacitko-obrys{% endif %}" href="{{ url }}">{{ text }}</a></p>

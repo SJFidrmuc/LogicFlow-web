@@ -1,0 +1,8 @@
+# Výstup sestavení
+public/
+# Doplňuje workflow při sestavení (viz .github/workflows/web.yml)
+obvody/
+externi/
+static/knihovna/
+data/vydani.json
+data/zmeny.*.json

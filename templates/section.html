@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block obsah %}
+{{ m::banner(nadpis=section.extra.nadpis | default(value=section.title), podnadpis=section.extra.podnadpis | default(value="")) }}
+<div class="obal text">
+{{ section.content | safe }}
+{%- if section.pages %}
+<div class="karty karty-odkazy">
+  {%- for p in section.pages %}
+  <a class="karta" href="{{ p.permalink }}"><h3>{{ p.title }}</h3>{% if p.description %}<p>{{ p.description }}</p>{% endif %}</a>
+  {%- endfor %}
+</div>
+{%- endif %}
+</div>
+{{ m::vyzva(lang=lang) }}
+{% endblock %}
