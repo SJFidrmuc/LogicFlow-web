@@ -67,7 +67,10 @@ jobs:
           tool: zola@${{ env.ZOLA_VERSION }}
 
       - name: Sestavení webu
-        run: zola build
+        run: |
+          zola build
+          # Odkazy od kořene webu (/css/…), aby web fungoval přes http i https.
+          python3 nastroje/odkazy.py public "$(grep -m1 '^base_url' config.toml | cut -d'"' -f2)"
 
       - name: Nápověda z posledního vydání
         env:
