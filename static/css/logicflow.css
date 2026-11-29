@@ -184,3 +184,7 @@ kbd { background: var(--svetle); border: 1px solid var(--okraj); border-bottom-w
 .cookies-lista a { color: var(--signal); }
 .cookies-lista .tlacitka { margin: .8rem 0 0; }
 .cookies-lista button { font: inherit; cursor: pointer; }
+
+.paticka .vyvijeno { font-size: 14px; color: #9A9A9A; }
+.paticka .vyvijeno a { display: inline-flex; align-items: center; gap: 5px; }
+.paticka .vyvijeno img { width: 16px; height: 16px; }

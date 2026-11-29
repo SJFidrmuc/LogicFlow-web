@@ -56,6 +56,8 @@
     <div>
       <img src="{{ get_url(path='obrazky/logo-zahlavi-tmave.png') }}" alt="LogicFlow" width="140" height="32">
       <p>{{ trans(key="paticka", lang=lang_cur) }} · © {{ config.extra.rok }} {{ config.extra.autor }} · MIT</p>
+      <p class="vyvijeno">{{ trans(key="vyvijeno", lang=lang_cur) }} <a href="https://claude.ai" target="_blank" rel="noopener">
+        {%- if config.extra.claude_logo %}<img src="{{ get_url(path='obrazky/claude-logo.svg') }}" alt="" width="16" height="16">{% endif %}Claude</a></p>
     </div>
     <p class="paticka-odkazy">
       <a href="https://github.com/{{ config.extra.repo }}">{{ trans(key="zdroj", lang=lang_cur) }}</a>

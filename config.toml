@@ -31,6 +31,7 @@ vsechna_vydani = "Všechna vydání a poznámky k nim"
 stahnout_pro = "Stáhnout pro"
 jiny_system = "Jiný systém? Vyberte soubor v tabulce."
 soukromi = "Soukromí a cookies"
+vyvijeno = "vyvíjeno s pomocí"
 cookies_nastaveni = "Nastavení cookies"
 cookies_text = "Rádi bychom měřili návštěvnost webu (anonymní statistiky), abychom věděli, které stránky učitelé a žáci používají. K tomu potřebujeme váš souhlas s cookies. Bez souhlasu web funguje stejně."
 cookies_prijmout = "Přijmout"
@@ -68,6 +69,7 @@ vsechna_vydani = "All releases and release notes"
 stahnout_pro = "Download for"
 jiny_system = "Another system? Pick the file in the table."
 soukromi = "Privacy and cookies"
+vyvijeno = "developed with"
 cookies_nastaveni = "Cookie settings"
 cookies_text = "We would like to measure visits to this website (anonymous statistics) to learn which pages teachers and students use. This needs your consent to cookies. The website works the same without it."
 cookies_prijmout = "Accept"
@@ -95,6 +97,11 @@ kofi = ""
 # Odmítnout je stejně výrazné a volbu jde kdykoli změnit odkazem Nastavení cookies v patičce.
 # Při zapnutí je potřeba doplnit i stránku Soukromí a cookies (content/soukromi*.md).
 analytika = ""
+# Logo Claude v patičce u textu „vyvíjeno s pomocí Claude“. Podle zásad Anthropic pro ochranné známky
+# (anthropic.com/legal/trademark-guidelines) je k použití loga potřeba písemný souhlas Anthropic
+# (marketing@anthropic.com). Po souhlasu: uložit oficiální soubor jako static/obrazky/claude-logo.svg
+# a nastavit claude_logo = true.
+claude_logo = false
 
 # Navigace. Položka má buď "stranka" (cesta k souboru v content/), nebo "url".
 [[extra.menu.cs]]
