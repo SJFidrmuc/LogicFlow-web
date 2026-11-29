@@ -16,6 +16,10 @@ Na hodinách číslicové techniky jsme dlouho používali program DigitalWorks.
 
 Osobní web: [www.sjfidrmuc.cz](https://www.sjfidrmuc.cz) · ORCID: [0009-0002-2356-0935](https://orcid.org/0009-0002-2356-0935)
 
+## Jak program vzniká
+
+LogicFlow vyvíjím s pomocí AI asistenta [Claude](https://claude.ai) od společnosti Anthropic. Claude píše velkou část kódu, testů, nápovědy i tohoto webu podle mého zadání. Návrh programu, rozhodování o funkcích, kontrola výsledků a ověřování ve výuce jsou moje. Každá změna prochází automatickými testy a před vydáním ji vyzkouším.
+
 ## Licence a zdrojový kód
 
 LogicFlow je otevřený software pod licencí MIT. Program smíte zdarma používat, kopírovat, upravovat a šířit, i ve škole a ve firmě; stačí zachovat informaci o autorovi a licenci. [Zdrojový kód je na GitHubu](https://github.com/SJFidrmuc/LogicFlow). Program je napsán v jazyce Rust s knihovnou egui a z jiných simulátorů (Logisim-evolution, Digital) přebírá jen nápady, ne kód.
