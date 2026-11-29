@@ -46,7 +46,7 @@ Odkaz na jinou stránku webu se píše `[Vývoj](@/vyvoj.md)` – Zola při sest
 
 ## Úprava a náhled
 
-Nejjednodušší je upravit soubor přímo na GitHubu (tužka u souboru, nebo odkaz „Upravit tuto stránku“ v patičce webu). Po uložení do `main` se web sám sestaví a za minutu nebo dvě je venku.
+Nejjednodušší je upravit soubor přímo na GitHubu (tužka u souboru). Po uložení do `main` se web sám sestaví a za minutu nebo dvě je venku.
 
 Náhled na vlastním počítači: nainstaluj [Zolu](https://www.getzola.org/documentation/getting-started/installation/) a spusť
 
