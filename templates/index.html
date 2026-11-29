@@ -76,7 +76,7 @@
     <h2>{{ x.vyzva_nadpis }}</h2>
     <p>{{ x.vyzva_text }}</p>
     <a class="tlacitko" href="{{ get_url(path='@/stahnout.md', lang=lang) }}">{{ trans(key="stahnout_lf", lang=lang) }}</a>
-    {%- if x.vyzva_podpora %}
+    {%- if x.vyzva_podpora and config.extra.podpora %}
     <p class="drobne podpora"><a href="{{ get_url(path='@/o-projektu/podporit.md', lang=lang) }}">{{ x.vyzva_podpora }}</a></p>
     {%- endif %}
   </div>

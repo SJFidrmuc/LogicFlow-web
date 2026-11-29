@@ -28,6 +28,6 @@ Pro práce žáků a studentů:
 
 ## Kontakt
 
-Máte dotaz, nápad nebo zkušenost z výuky? Napište mi přes formulář. E-mailová adresa tak není na webu vidět a nechodí na ni spam.
+Máte dotaz, nápad nebo zkušenost z výuky? Napište mi.
 
-{{ tlacitko(text="Napsat autorovi", odkaz="https://forms.gle/DOPLNIT") }}
+{{ formular(klic="formular_kontakt", text="Napsat autorovi", nahradni="Kontaktní formulář brzy doplním. Chyby a nápady zatím můžete hlásit [na GitHubu](https://github.com/SJFidrmuc/LogicFlow/issues).") }}

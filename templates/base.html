@@ -59,7 +59,9 @@
     </div>
     <p class="paticka-odkazy">
       <a href="https://github.com/{{ config.extra.repo }}">{{ trans(key="zdroj", lang=lang_cur) }}</a>
+      {%- if config.extra.podpora %}
       · <a href="{{ get_url(path='@/o-projektu/podporit.md', lang=lang_cur) }}">{{ trans(key="podporit", lang=lang_cur) }}</a>
+      {%- endif %}
       {%- if page and page.relative_path %}
       · <a href="https://github.com/SJFidrmuc/LogicFlow-web/edit/main/content/{{ page.relative_path }}">{{ trans(key="upravit", lang=lang_cur) }}</a>
       {%- endif %}

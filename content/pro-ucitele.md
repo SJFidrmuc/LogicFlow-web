@@ -80,4 +80,4 @@ Ve které verzi co vyjde, ukazuje [plán vývoje](@/vyvoj.md).
 
 Používáte LogicFlow ve výuce? Napište mi, jaké obvody a úlohy by se vám hodily. Zkušenosti z hodin přímo ovlivňují, co přibude dřív. Chyby a nápady jde hlásit i [na GitHubu](https://github.com/SJFidrmuc/LogicFlow/issues).
 
-{{ tlacitko(text="Napsat autorovi", odkaz="o-projektu/_index.md", obrys=true) }}
+{{ tlacitko(text="Kontakt na autora", odkaz="o-projektu/_index.md", obrys=true) }}

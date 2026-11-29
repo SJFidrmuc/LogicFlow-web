@@ -38,6 +38,7 @@ data/                    sem workflow ukládá stažená data (v gitu nejsou)
 | `{% funkce(nadpis="…", ikona="simulace", obrazek="snimek-simulace.png") %} text {% end %}` | sekce s ikonou a snímkem, snímky se střídají vlevo a vpravo |
 | `<div class="karty">` + `{% karta(nadpis="…", ikona="zdarma") %} text {% end %}` + `</div>` | karty ve mřížce (třída `karty karty-2` = dva sloupce) |
 | `{{ tlacitko(text="…", odkaz="stahnout.md") }}` | tlačítko; odkaz je stránka nebo celá adresa, `obrys=true` = světlé |
+| `{{ formular(klic="formular_kontakt", text="…", nahradni="…") }}` | tlačítko s adresou z `config.toml`; bez adresy se ukáže text `nahradni` |
 | `{% poznamka(nadpis="…") %} text {% end %}` | zvýrazněný rámeček, `druh="varovani"` = žlutý |
 | `{{ stahnout() }}`, `{{ plan() }}`, `{{ novinky() }}`, `{{ katalog() }}` | automatické části popsané výše |
 
@@ -72,8 +73,8 @@ Doménu nejde mít současně na Google Sites a na GitHubu – záznam CNAME pro
 
 ### Co je potřeba doplnit
 
-- odkaz na kontaktní formulář Google (`https://forms.gle/DOPLNIT` v `o-projektu/_index.md`; formulář pro příspěvky do knihovny je doplněný),
-- stránku na Ko-fi (`https://ko-fi.com/DOPLNIT` v `o-projektu/podporit*.md`) a obrázek QR platby do `static/obrazky/`,
+- odkazy jsou na jednom místě v `config.toml` → `[extra]`: `formular_knihovna` (doplněno), `formular_kontakt` (dokud je prázdný, stránka O projektu odkazuje na GitHub Issues) a `kofi`,
+- **podpora projektu je zatím vypnutá** (`podpora = false`): stránka Podpořit projekt je koncept (`draft = true` v `o-projektu/podporit*.md`) a odkazy v patičce a na Úvodu se nezobrazují. Zapnutí: doplnit `kofi` a obrázek QR platby do `static/obrazky/`, v `podporit*.md` smazat řádek `draft = true` a v `config.toml` nastavit `podpora = true`,
 - volitelně okamžitá obnova webu po vydání: v repozitářích LogicFlow a LogicFlow-obvody krok, který pošle `repository_dispatch` typu `obnovit-web` (potřebuje token s právem na tento repozitář). Bez něj se web obnoví nejpozději do druhého dne.
 
 ## Licence

@@ -72,6 +72,14 @@ rok = "2026"
 # Verze pro výuku (zobrazuje se na úvodní stránce)
 verze_1_0 = "září 2027"
 
+# Odkazy, které se doplňují postupně. Prázdný odkaz = tlačítko se na webu neukáže.
+formular_knihovna = "https://forms.gle/pyyYNTCXGEdbZDmX9"   # příspěvky do Knihovny obvodů
+formular_kontakt = ""                                         # kontakt na stránce O projektu
+# Podpora projektu: false = stránka Podpořit projekt i odkazy na ni (patička, Úvod) jsou skryté.
+# Zapnutí: podpora = true, doplnit kofi a QR platbu a u o-projektu/podporit*.md smazat řádek draft = true.
+podpora = false
+kofi = ""
+
 # Navigace. Položka má buď "stranka" (cesta k souboru v content/), nebo "url".
 [[extra.menu.cs]]
 nazev = "Úvod"

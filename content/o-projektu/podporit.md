@@ -1,4 +1,6 @@
 +++
+# Koncept – stránka se zveřejní po smazání tohoto řádku a zapnutí podpora = true v config.toml.
+draft = true
 title = "Podpořit projekt"
 description = "LogicFlow je zdarma. Pokud vám pomáhá ve výuce, můžete na jeho vývoj dobrovolně přispět."
 path = "podporit"
@@ -23,7 +25,7 @@ Naskenujte QR kód v bankovní aplikaci, částku zvolte sami. Bez poplatků, pr
 {% karta(nadpis="Kartou přes Ko-fi", ikona="zdarma") %}
 Platba kartou nebo PayPalem bez registrace, odkudkoli.
 
-[Přispět přes Ko-fi →](https://ko-fi.com/DOPLNIT)
+{{ formular(klic="kofi", text="Přispět přes Ko-fi", nahradni="*Odkaz doplním.*") }}
 {% end %}
 
 </div>

@@ -1,0 +1,9 @@
+{#- Tlačítko na formulář, jehož adresa je v config.toml ([extra] klic = "…").
+    Když je adresa prázdná, tlačítko se nezobrazí a místo něj se ukáže text nahradni (Markdown, může být prázdný).
+    Použití: {{ formular(klic="formular_kontakt", text="Napsat autorovi", nahradni="…") }} -#}
+{%- set url = config.extra[klic] | default(value="") -%}
+{%- if url -%}
+<p class="tlacitka"><a class="tlacitko{% if obrys %} tlacitko-obrys{% endif %}" href="{{ url | safe }}">{{ text }}</a></p>
+{%- elif nahradni -%}
+{{ nahradni | markdown | safe }}
+{%- endif -%}
