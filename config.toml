@@ -104,6 +104,7 @@ analytika = ""
 claude_logo = false
 
 # Navigace. Položka má buď "stranka" (cesta k souboru v content/), nebo "url".
+# nova_zalozka = true otevře odkaz v nové záložce (nápověda).
 [[extra.menu.cs]]
 nazev = "Úvod"
 stranka = "_index.md"
@@ -116,6 +117,7 @@ stranka = "stahnout.md"
 [[extra.menu.cs]]
 nazev = "Nápověda"
 url = "/napoveda/"
+nova_zalozka = true
 [[extra.menu.cs]]
 nazev = "Knihovna obvodů"
 stranka = "knihovna.md"
@@ -141,6 +143,7 @@ stranka = "stahnout.md"
 [[extra.menu.en]]
 nazev = "Help"
 url = "/napoveda/en/"
+nova_zalozka = true
 [[extra.menu.en]]
 nazev = "Circuit library"
 stranka = "knihovna.md"

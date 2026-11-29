@@ -37,7 +37,7 @@ Pravdivostní tabulku program spočítá sám: vyzkouší všechny kombinace vst
 {% end %}
 
 {% funkce(nadpis="Prostředí a nápověda", ikona="cesky", obrazek="snimek-napoveda.png", alt="Nápověda zobrazená vedle schématu") %}
-Okno je rozdělené na oblasti jako v Blenderu: schéma, vlastnosti, hierarchie, časový diagram nebo nápověda vedle sebe. Pracovní plochy Návrh, Simulace a Analýza přepínáte jedním kliknutím. Nápověda (<kbd>F1</kbd>) provede prvním obvodem a popisuje součástky, simulaci i klávesové zkratky. Prostředí je česky a anglicky. Celá nápověda je i [na webu](/napoveda/).
+Okno je rozdělené na oblasti jako v Blenderu: schéma, vlastnosti, hierarchie, časový diagram nebo nápověda vedle sebe. Pracovní plochy Návrh, Simulace a Analýza přepínáte jedním kliknutím. Nápověda (<kbd>F1</kbd>) provede prvním obvodem a popisuje součástky, simulaci i klávesové zkratky. Prostředí je česky a anglicky. Celá nápověda je i <a href="/napoveda/" target="_blank" rel="noopener">na webu</a>.
 {% end %}
 
 {% funkce(nadpis="Soubory a příklady", ikona="bez-instalace") %}

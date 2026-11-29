@@ -37,7 +37,7 @@
           {%- set odkaz = polozka.url %}
         {%- endif %}
         {%- set aktivni = aktualni and aktualni.permalink == odkaz %}
-      <a href="{{ odkaz | safe }}"{% if aktivni %} class="aktivni" aria-current="page"{% endif %}>{{ polozka.nazev }}</a>
+      <a href="{{ odkaz | safe }}"{% if aktivni %} class="aktivni" aria-current="page"{% endif %}{% if polozka.nova_zalozka %} target="_blank" rel="noopener"{% endif %}>{{ polozka.nazev }}</a>
       {%- endfor %}
       {%- if lang_cur == "en" %}{% set jiny_lang = "cs" %}{% else %}{% set jiny_lang = "en" %}{% endif %}
       {%- set jiny_odkaz = get_url(path="@/_index.md", lang=jiny_lang) %}

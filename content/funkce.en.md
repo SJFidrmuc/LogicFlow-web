@@ -31,5 +31,5 @@ Real-time simulation with gate delays. Besides 0 and 1 the simulator shows the u
 {% end %}
 
 {% funkce(nadpis="Files and examples", ikona="bez-instalace") %}
-Circuits are saved as `.logicflow` files – readable text (JSON) that opens on every system. Example circuits are built in, and more are in the [Circuit library](@/knihovna.md). The full [help](/napoveda/en/) is also on the web.
+Circuits are saved as `.logicflow` files – readable text (JSON) that opens on every system. Example circuits are built in, and more are in the [Circuit library](@/knihovna.md). The full <a href="/napoveda/en/" target="_blank" rel="noopener">help</a> is also on the web.
 {% end %}
