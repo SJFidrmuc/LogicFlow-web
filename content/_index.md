@@ -10,11 +10,11 @@ description = "LogicFlow – simulátor logických obvodů pro výuku číslicov
 prednosti_nadpis = "Proč LogicFlow"
 kroky_nadpis = "Od schématu k ověřenému obvodu"
 pro_koho_nadpis = "Pro koho"
-vyzva_nadpis = "Vyzkoušej LogicFlow"
-vyzva_text = "Stačí stáhnout, rozbalit a spustit. Program obsahuje vzorové obvody, ze kterých můžeš hned začít."
+vyzva_nadpis = "Vyzkoušejte LogicFlow"
+vyzva_text = "Stačí stáhnout, rozbalit a spustit. Program obsahuje vzorové obvody, ze kterých můžete hned začít."
 vyzva_podpora = "Líbí se vám LogicFlow? Podpořte jeho vývoj."
 podnadpis = "Simulátor logických obvodů pro výuku číslicové techniky"
-perex = "Nakresli obvod z hradel, klopných obvodů a čítačů, spusť simulaci a sleduj, jak signál prochází schématem. LogicFlow je český, zdarma a běží bez instalace na Windows, macOS, Linuxu i Raspberry Pi."
+perex = "Nakreslete obvod z hradel, klopných obvodů a čítačů, spusťte simulaci a sledujte, jak signál prochází schématem. LogicFlow je český, zdarma a běží bez instalace na Windows, macOS, Linuxu i Raspberry Pi."
 
 snimek = "snimek-bloky.png"
 snimek_alt = "Okno programu LogicFlow se schématem dekadického čítače se sedmisegmentovkou"
@@ -39,25 +39,25 @@ text = "Obvod běží v reálném čase se zpožděním hradel. Simulaci jde zas
 [[extra.prednosti]]
 ikona = "bez-instalace"
 nadpis = "Bez instalace"
-text = "Stáhneš, rozbalíš, spustíš. Žádná Java, žádný instalátor, žádná registrace."
+text = "Stáhnete, rozbalíte, spustíte. Žádná Java, žádný instalátor, žádná registrace."
 [[extra.prednosti]]
 ikona = "platformy"
-nadpis = "Na čem máš"
+nadpis = "Na čem máte"
 text = "Windows, macOS, Linux i Raspberry Pi 4 a 5. Stejný program a stejné soubory všude."
 
 [[extra.kroky]]
-nadpis = "Nakresli."
-text = "Součástky přidáš z knihovny nebo klávesou Shift+A, vodič táhneš myší z vývodu."
+nadpis = "Nakreslete."
+text = "Součástky přidáte z knihovny nebo klávesou Shift+A, vodič táhnete myší z vývodu."
 [[extra.kroky]]
-nadpis = "Spusť."
-text = "Přepínači a tlačítky měníš vstupy, LED a sedmisegmentovky ukazují výsledek. Vodiče s logickou 1 svítí."
+nadpis = "Spusťte."
+text = "Přepínači a tlačítky měníte vstupy, LED a sedmisegmentovky ukazují výsledek. Vodiče s logickou 1 svítí."
 [[extra.kroky]]
-nadpis = "Ověř."
+nadpis = "Ověřte."
 text = "Časový diagram ukáže průběh signálů, pravdivostní tabulku program spočítá sám."
 
 [[extra.pro_koho]]
 nadpis = "Žáci a studenti"
-text = "Obvody z hodiny si vyzkoušíš doma na svém počítači, než je postavíš na stavebnici."
+text = "Obvody z hodiny si vyzkoušíte doma na svém počítači, než je postavíte na stavebnici."
 [[extra.pro_koho]]
 nadpis = "Učitelé"
 text = "Nástroj pro výklad, cvičení i domácí úkoly. Běží na školních počítačích i na Raspberry Pi."

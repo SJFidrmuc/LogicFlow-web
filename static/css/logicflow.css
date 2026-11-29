@@ -177,3 +177,10 @@ kbd { background: var(--svetle); border: 1px solid var(--okraj); border-bottom-w
 .karty-2 { grid-template-columns: repeat(2, 1fr); max-width: 980px; }
 .vyzva .podpora { margin: 1.2rem auto 0; }
 @media (max-width: 800px) { .karty-2 { grid-template-columns: 1fr; } }
+
+/* Lišta souhlasu s cookies (jen se zapnutou analytikou) */
+.cookies-lista { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 20; max-width: 760px; margin: 0 auto;
+  background: var(--platno); color: #EDEDED; border: 1px solid #444; border-radius: 12px; padding: 16px 20px; box-shadow: 0 8px 30px rgba(0,0,0,.35); font-size: 16px; }
+.cookies-lista a { color: var(--signal); }
+.cookies-lista .tlacitka { margin: .8rem 0 0; }
+.cookies-lista button { font: inherit; cursor: pointer; }

@@ -18,7 +18,7 @@ Osobní web: [www.sjfidrmuc.cz](https://www.sjfidrmuc.cz) · ORCID: [0009-0002-2
 
 ## Licence a zdrojový kód
 
-LogicFlow je otevřený software pod licencí MIT. Program smíš zdarma používat, kopírovat, upravovat a šířit, i ve škole a ve firmě; stačí zachovat informaci o autorovi a licenci. [Zdrojový kód je na GitHubu](https://github.com/SJFidrmuc/LogicFlow). Program je napsán v jazyce Rust s knihovnou egui a z jiných simulátorů (Logisim-evolution, Digital) přebírá jen nápady, ne kód.
+LogicFlow je otevřený software pod licencí MIT. Program smíte zdarma používat, kopírovat, upravovat a šířit, i ve škole a ve firmě; stačí zachovat informaci o autorovi a licenci. [Zdrojový kód je na GitHubu](https://github.com/SJFidrmuc/LogicFlow). Program je napsán v jazyce Rust s knihovnou egui a z jiných simulátorů (Logisim-evolution, Digital) přebírá jen nápady, ne kód.
 
 ## Jak LogicFlow citovat
 
@@ -28,6 +28,6 @@ Pro práce žáků a studentů:
 
 ## Kontakt
 
-Máte dotaz, nápad nebo zkušenost z výuky? Napište mi.
+Máte dotaz, nápad nebo zkušenost z výuky? Napište mi přes formulář. E-mailová adresa tak není na webu vidět a nechodí na ni spam. Jak s údaji z formuláře zacházím, popisuje stránka [Soukromí a cookies](@/soukromi.md).
 
 {{ formular(klic="formular_kontakt", text="Napsat autorovi", nahradni="Kontaktní formulář brzy doplním. Chyby a nápady zatím můžete hlásit [na GitHubu](https://github.com/SJFidrmuc/LogicFlow/issues).") }}

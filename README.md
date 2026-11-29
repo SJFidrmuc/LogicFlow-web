@@ -73,9 +73,17 @@ Doménu nejde mít současně na Google Sites a na GitHubu – záznam CNAME pro
 
 ### Co je potřeba doplnit
 
-- odkazy jsou na jednom místě v `config.toml` → `[extra]`: `formular_knihovna` (doplněno), `formular_kontakt` (dokud je prázdný, stránka O projektu odkazuje na GitHub Issues) a `kofi`,
+- odkazy jsou na jednom místě v `config.toml` → `[extra]`: `formular_knihovna` a `formular_kontakt` (oba doplněné; prázdný odkaz = tlačítko se skryje) a `kofi`,
 - **podpora projektu je zatím vypnutá** (`podpora = false`): stránka Podpořit projekt je koncept (`draft = true` v `o-projektu/podporit*.md`) a odkazy v patičce a na Úvodu se nezobrazují. Zapnutí: doplnit `kofi` a obrázek QR platby do `static/obrazky/`, v `podporit*.md` smazat řádek `draft = true` a v `config.toml` nastavit `podpora = true`,
 - volitelně okamžitá obnova webu po vydání: v repozitářích LogicFlow a LogicFlow-obvody krok, který pošle `repository_dispatch` typu `obnovit-web` (potřebuje token s právem na tento repozitář). Bez něj se web obnoví nejpozději do druhého dne.
+
+## Cookies a soukromí
+
+Web nepoužívá cookies, analytiku ani externí služby při načtení stránky, a proto podle § 89 odst. 3 zákona č. 127/2005 Sb. nepotřebuje lištu se souhlasem. Stránka **Soukromí a cookies** (`content/soukromi*.md`, odkaz v patičce) to popisuje spolu se zpracováním údajů z formulářů. Lišta se souhlasem (opt-in, Přijmout a Odmítnout stejně výrazné, změna volby v patičce) je připravená: zapne se sama, když se v `config.toml` vyplní `analytika` – pak je potřeba doplnit i stránku Soukromí a cookies.
+
+## Oslovení
+
+Web návštěvníkům **vyká** (stejně jako nápověda programu).
 
 ## Licence
 

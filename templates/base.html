@@ -62,12 +62,25 @@
       {%- if config.extra.podpora %}
       · <a href="{{ get_url(path='@/o-projektu/podporit.md', lang=lang_cur) }}">{{ trans(key="podporit", lang=lang_cur) }}</a>
       {%- endif %}
+      · <a href="{{ get_url(path='@/soukromi.md', lang=lang_cur) }}">{{ trans(key="soukromi", lang=lang_cur) }}</a>
+      {%- if config.extra.analytika %}
+      · <a href="#" data-cookies-nastaveni>{{ trans(key="cookies_nastaveni", lang=lang_cur) }}</a>
+      {%- endif %}
       {%- if page and page.relative_path %}
       · <a href="https://github.com/SJFidrmuc/LogicFlow-web/edit/main/content/{{ page.relative_path }}">{{ trans(key="upravit", lang=lang_cur) }}</a>
       {%- endif %}
     </p>
   </div>
 </footer>
+{%- if config.extra.analytika %}
+<div class="cookies-lista" id="cookies-lista" role="dialog" aria-live="polite" aria-label="{{ trans(key='cookies_nastaveni', lang=lang_cur) }}" data-analytika="{{ config.extra.analytika | safe }}" hidden>
+  <p>{{ trans(key="cookies_text", lang=lang_cur) }} <a href="{{ get_url(path='@/soukromi.md', lang=lang_cur) }}">{{ trans(key="cookies_vice", lang=lang_cur) }}</a></p>
+  <p class="tlacitka">
+    <button type="button" class="tlacitko" data-cookies="ano">{{ trans(key="cookies_prijmout", lang=lang_cur) }}</button>
+    <button type="button" class="tlacitko" data-cookies="ne">{{ trans(key="cookies_odmitnout", lang=lang_cur) }}</button>
+  </p>
+</div>
+{%- endif %}
 <script src="{{ get_url(path='js/logicflow.js', cachebust=true) }}" defer></script>
 </body>
 </html>

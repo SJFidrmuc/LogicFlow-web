@@ -30,7 +30,13 @@ soubor = "Soubor"
 velikost = "Velikost"
 vsechna_vydani = "Všechna vydání a poznámky k nim"
 stahnout_pro = "Stáhnout pro"
-jiny_system = "Jiný systém? Vyber soubor v tabulce."
+jiny_system = "Jiný systém? Vyberte soubor v tabulce."
+soukromi = "Soukromí a cookies"
+cookies_nastaveni = "Nastavení cookies"
+cookies_text = "Rádi bychom měřili návštěvnost webu (anonymní statistiky), abychom věděli, které stránky učitelé a žáci používají. K tomu potřebujeme váš souhlas s cookies. Bez souhlasu web funguje stejně."
+cookies_prijmout = "Přijmout"
+cookies_odmitnout = "Odmítnout"
+cookies_vice = "Více informací"
 
 [markdown]
 smart_punctuation = false
@@ -63,6 +69,12 @@ velikost = "Size"
 vsechna_vydani = "All releases and release notes"
 stahnout_pro = "Download for"
 jiny_system = "Another system? Pick the file in the table."
+soukromi = "Privacy and cookies"
+cookies_nastaveni = "Cookie settings"
+cookies_text = "We would like to measure visits to this website (anonymous statistics) to learn which pages teachers and students use. This needs your consent to cookies. The website works the same without it."
+cookies_prijmout = "Accept"
+cookies_odmitnout = "Reject"
+cookies_vice = "More information"
 
 [extra]
 repo = "SJFidrmuc/LogicFlow"
@@ -74,11 +86,17 @@ verze_1_0 = "září 2027"
 
 # Odkazy, které se doplňují postupně. Prázdný odkaz = tlačítko se na webu neukáže.
 formular_knihovna = "https://forms.gle/pyyYNTCXGEdbZDmX9"   # příspěvky do Knihovny obvodů
-formular_kontakt = ""                                         # kontakt na stránce O projektu
+formular_kontakt = "https://forms.gle/i7opKVuNqx1GEH7E9"   # kontakt na stránce O projektu
 # Podpora projektu: false = stránka Podpořit projekt i odkazy na ni (patička, Úvod) jsou skryté.
 # Zapnutí: podpora = true, doplnit kofi a QR platbu a u o-projektu/podporit*.md smazat řádek draft = true.
 podpora = false
 kofi = ""
+# Analytika návštěvnosti. Web zatím žádnou nemá, a proto nepoužívá cookies ani nežádá o souhlas.
+# Když sem doplníte adresu skriptu analytiky (např. "https://…/script.js"), zapne se lišta se souhlasem
+# podle § 89 odst. 3 zákona č. 127/2005 Sb. (opt-in): skript se načte až po kliknutí na Přijmout,
+# Odmítnout je stejně výrazné a volbu jde kdykoli změnit odkazem Nastavení cookies v patičce.
+# Při zapnutí je potřeba doplnit i stránku Soukromí a cookies (content/soukromi*.md).
+analytika = ""
 
 # Navigace. Položka má buď "stranka" (cesta k souboru v content/), nebo "url".
 [[extra.menu.cs]]

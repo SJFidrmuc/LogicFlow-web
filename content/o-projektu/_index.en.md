@@ -11,3 +11,9 @@ LogicFlow is developed by **Mgr. Stanislav Jan Fidrmuc**, who teaches electrical
 LogicFlow is open source under the MIT licence. The [source code is on GitHub](https://github.com/SJFidrmuc/LogicFlow); it is written in Rust with egui.
 
 Personal website: [www.sjfidrmuc.cz](https://www.sjfidrmuc.cz) · ORCID: [0009-0002-2356-0935](https://orcid.org/0009-0002-2356-0935)
+
+## Contact
+
+Questions, ideas or classroom experience are welcome – use the contact form (in Czech) or [GitHub Issues](https://github.com/SJFidrmuc/LogicFlow/issues).
+
+{{ formular(klic="formular_kontakt", text="Contact the author") }}
