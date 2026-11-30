@@ -1,6 +1,12 @@
 {#- Katalog obvodů z repozitáře LogicFlow-obvody. Workflow ho naklonuje do složky obvody/ a soubory obvodů
-    zkopíruje do static/knihovna/, aby se stahovaly přímo z webu. -#}
-{%- set katalog = load_data(path="obvody/KATALOG.md", format="plain", required=false) -%}
+    zkopíruje do static/knihovna/, aby se stahovaly přímo z webu.
+    vse=false (výchozí): výběr z knihovny (VYBER.md – obvody s vyber = true) s odkazem na celý katalog;
+    vse=true: celý katalog (KATALOG.md, stránka /knihovna-katalog/). Bez VYBER.md se ukáže celý katalog. -#}
+{%- set vse = vse | default(value=false) -%}
+{%- set cely = load_data(path="obvody/KATALOG.md", format="plain", required=false) -%}
+{%- set vyber = load_data(path="obvody/VYBER.md", format="plain", required=false) -%}
+{%- if vse or not vyber -%}{%- set katalog = cely -%}{%- else -%}{%- set katalog = vyber -%}{%- endif -%}
+{%- set en = lang == "en" -%}
 {%- if katalog -%}
   {%- set gh = "https://github.com/" ~ config.extra.repo_obvody ~ "/blob/main/" -%}
   {#- Úvodní odstavec katalogu (počet a licence) vynecháme, licenci uvádí stránka. -#}
@@ -12,9 +18,17 @@
       | replace(from="](LICENSE)", to="](" ~ gh ~ "LICENSE)")
       | replace(from="](CONTRIBUTING.md)", to="](" ~ gh ~ "CONTRIBUTING.md)")
       | replace(from="## ", to="### ") -%}
+  {%- set pocet = cely | split(pat="Počet obvodů v knihovně: ") | nth(n=1) | split(pat=".") | first -%}
+  {%- set odkaz = "/knihovna-katalog/" -%}{%- if en -%}{%- set odkaz = "/en/knihovna-katalog/" -%}{%- endif -%}
+  {%- if not vse and vyber -%}
+<p>{% if en %}A selection from the library. All {{ pocet }} circuits are in the <a href="{{ odkaz }}">full catalogue</a>.{% else %}Na stránce je výběr z knihovny. Všech {{ pocet }} obvodů najdete v <a href="{{ odkaz }}">celém katalogu</a>.{% endif %}</p>
+  {%- endif %}
 <div class="katalog">
 {{ obsah | markdown | safe }}
 </div>
+  {%- if not vse and vyber %}
+<p><a href="{{ odkaz }}">{% if en %}Full catalogue – all {{ pocet }} circuits →{% else %}Celý katalog – všech {{ pocet }} obvodů →{% endif %}</a></p>
+  {%- endif -%}
 {%- else -%}
-<p><a href="https://github.com/{{ config.extra.repo_obvody }}/blob/main/KATALOG.md">Katalog obvodů na GitHubu</a></p>
+<p><a href="https://github.com/{{ config.extra.repo_obvody }}/blob/main/KATALOG.md">{% if en %}Circuit catalogue on GitHub{% else %}Katalog obvodů na GitHubu{% endif %}</a></p>
 {%- endif -%}
