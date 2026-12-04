@@ -1,0 +1,14 @@
+{#- Citace programu: verze a rok vydání z data/vydani.json, datum citace doplní skript static/js/logicflow.js
+    (dnešní datum návštěvníka; bez skriptu zůstane vzor RRRR-MM-DD). Česky podle ČSN ISO 690, anglicky APA 7. -#}
+{%- import "macros.html" as m -%}
+{%- set vydani = load_data(path="data/vydani.json", required=false) -%}
+{%- set verze = m::verze(vydani=vydani) | trim -%}
+{%- if vydani and vydani.published_at -%}{%- set rok = vydani.published_at | date(format="%Y") -%}{%- else -%}{%- set rok = config.extra.rok -%}{%- endif -%}
+{%- set web = "https://www.logicflow-sim.cz" -%}
+<blockquote class="citace">
+{%- if lang == "en" %}
+<p>Fidrmuc, S. J. ({{ rok }}). <em>LogicFlow: Logic circuit simulator</em>{% if verze %} (Version {{ verze }}){% endif %} [Computer software]. <a href="{{ web | safe }}" data-cela-adresa>{{ web | safe }}</a></p>
+{%- else %}
+<p>FIDRMUC, Stanislav Jan. <em>LogicFlow: simulátor logických obvodů</em> [software].{% if verze %} Verze {{ verze }}.{% endif %} Brno, {{ rok }} [cit. <span class="citace-dnes">RRRR-MM-DD</span>]. Dostupné z: <a href="{{ web | safe }}" data-cela-adresa>{{ web | safe }}</a></p>
+{%- endif %}
+</blockquote>

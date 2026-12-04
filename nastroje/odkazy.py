@@ -6,7 +6,9 @@ Použití: python3 nastroje/odkazy.py public https://www.logicflow-sim.cz
 Zola píše všechny odkazy celou adresou (https://www.logicflow-sim.cz/css/…). Dokud GitHub
 nevystaví certifikát, běží web jen přes http a prohlížeč by styl, obrázky ani odkazy přes
 https nenačetl. Odkazy od kořene (/css/…) fungují s http i https a na jakékoli doméně.
-Celé adresy zůstávají tam, kde jsou potřeba: <link rel="alternate" hreflang>, meta og:* a sitemap.
+Celé adresy zůstávají tam, kde jsou potřeba: <link rel="alternate" hreflang>, meta og:*, sitemap
+a odkazy s atributem data-cela-adresa (např. adresa webu v citaci). Odkaz na samotnou adresu
+webu bez lomítka se převede na "/".
 """
 import re
 import sys
@@ -22,9 +24,10 @@ def main() -> None:
 
     def uprav(m: re.Match) -> str:
         znacka = m.group(0)
-        if 'rel="alternate"' in znacka:
+        if 'rel="alternate"' in znacka or "data-cela-adresa" in znacka:
             return znacka
-        return atribut.sub(lambda a: f'{a.group(1)}="', znacka).replace('="&#x2F;', '="/')
+        znacka = atribut.sub(lambda a: f'{a.group(1)}="', znacka).replace('="&#x2F;', '="/')
+        return re.sub(r'\b(href|src)=""', r'\1="/"', znacka)
 
     pocet = 0
     for soubor in slozka.rglob("*.html"):

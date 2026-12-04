@@ -47,3 +47,11 @@
     a.addEventListener("click", function (e) { e.preventDefault(); lista.hidden = false; });
   });
 })();
+
+// Citace na stránce O projektu: datum citace [cit. RRRR-MM-DD] = dnešní datum návštěvníka.
+(function () {
+  var d = new Date();
+  var dnes = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+  var prvky = document.querySelectorAll(".citace-dnes");
+  for (var i = 0; i < prvky.length; i++) prvky[i].textContent = dnes;
+})();

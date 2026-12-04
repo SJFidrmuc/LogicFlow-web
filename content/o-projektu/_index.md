@@ -26,9 +26,9 @@ LogicFlow je otevřený software pod licencí MIT. Program smíte zdarma použí
 
 ## Jak LogicFlow citovat
 
-Pro práce žáků a studentů:
+Pro práce žáků a studentů podle normy ČSN ISO 690. Verze a rok se řídí posledním vydáním, datum citace je dnešní:
 
-> FIDRMUC, Stanislav Jan. *LogicFlow: simulátor logických obvodů* [software]. Verze 0.3. Brno, 2026. Dostupné z: https://www.logicflow-sim.cz
+{{ citace() }}
 
 ## Kontakt
 

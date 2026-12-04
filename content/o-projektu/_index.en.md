@@ -1,6 +1,6 @@
 +++
 title = "About"
-description = "Who develops LogicFlow, why, the MIT licence and contact."
+description = "Who develops LogicFlow, why, the MIT licence, citation and contact."
 [extra]
 nadpis = "About LogicFlow"
 podnadpis = "A modern successor to DigitalWorks, made by a teacher"
@@ -13,6 +13,12 @@ LogicFlow is developed with the help of the AI assistant [Claude](https://claude
 LogicFlow is open source under the MIT licence. The [source code is on GitHub](https://github.com/SJFidrmuc/LogicFlow); it is written in Rust with egui.
 
 Personal website: [www.sjfidrmuc.cz](https://www.sjfidrmuc.cz) · ORCID: [0009-0002-2356-0935](https://orcid.org/0009-0002-2356-0935)
+
+## How to cite LogicFlow
+
+APA 7th edition; the version and year follow the latest release:
+
+{{ citace() }}
 
 ## Contact
 

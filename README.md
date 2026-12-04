@@ -41,6 +41,7 @@ data/                    sem workflow ukládá stažená data (v gitu nejsou)
 | `{{ formular(klic="formular_kontakt", text="…", nahradni="…") }}` | tlačítko s adresou z `config.toml`; bez adresy se ukáže text `nahradni` |
 | `{% poznamka(nadpis="…") %} text {% end %}` | zvýrazněný rámeček, `druh="varovani"` = žlutý |
 | `{{ stahnout() }}`, `{{ plan() }}`, `{{ novinky() }}`, `{{ katalog() }}` | automatické části popsané výše |
+| `{{ citace() }}` | citace programu (česky ČSN ISO 690, anglicky APA) s verzí a rokem posledního vydání; datum citace doplní skript |
 
 Odkaz na jinou stránku webu se píše `[Vývoj](@/vyvoj.md)` – Zola při sestavení ověří, že stránka existuje.
 
