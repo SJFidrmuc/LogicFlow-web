@@ -27,7 +27,7 @@ text = "Bez licencí a poplatků pro školu, žáky i doma. Zdrojový kód je ve
 [[extra.prednosti]]
 ikona = "cesky"
 nadpis = "Česky"
-text = "Celé prostředí i nápověda jsou v češtině, jedním kliknutím se přepne do angličtiny."
+text = "Celé prostředí i nápověda jsou v češtině, jedním kliknutím se přepne do angličtiny. Další jazyky jde doplnit jazykovými balíčky."
 [[extra.prednosti]]
 ikona = "znacky"
 nadpis = "Značky jako v učebnici"
@@ -35,7 +35,7 @@ text = "Výchozí jsou evropské značky podle ČSN EN 60617-12. Americké tvaro
 [[extra.prednosti]]
 ikona = "simulace"
 nadpis = "Živá simulace"
-text = "Obvod běží v reálném čase se zpožděním hradel. Simulaci jde zastavit a krokovat po jednotlivých taktech."
+text = "Obvod běží v reálném čase se zpožděním hradel. Simulaci jde zpomalit, zastavit a krokovat po jednotlivých hranách hodin."
 [[extra.prednosti]]
 ikona = "bez-instalace"
 nadpis = "Bez instalace"
@@ -50,7 +50,7 @@ nadpis = "Nakreslete."
 text = "Součástky přidáte z knihovny nebo klávesou Shift+A, vodič táhnete myší z vývodu."
 [[extra.kroky]]
 nadpis = "Spusťte."
-text = "Přepínači a tlačítky měníte vstupy, LED a sedmisegmentovky ukazují výsledek. Vodiče s logickou 1 svítí."
+text = "Klávesou F5 spustíte simulaci, přepínači a tlačítky měníte vstupy, LED a sedmisegmentovky ukazují výsledek. Vodiče s logickou 1 svítí."
 [[extra.kroky]]
 nadpis = "Ověřte."
 text = "Časový diagram ukáže průběh signálů, pravdivostní tabulku program spočítá sám."

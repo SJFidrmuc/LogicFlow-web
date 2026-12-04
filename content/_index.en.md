@@ -26,7 +26,7 @@ text = "No licences or fees for schools, students or at home. The source code is
 [[extra.prednosti]]
 ikona = "cesky"
 nadpis = "English and Czech"
-text = "The whole interface and the help are in English and Czech; the language follows your system."
+text = "The whole interface and the help are in English and Czech; the language follows your system. More languages can be added with language packs."
 [[extra.prednosti]]
 ikona = "znacky"
 nadpis = "Textbook symbols"
@@ -49,7 +49,7 @@ nadpis = "Draw."
 text = "Add components from the library or with Shift+A, drag a wire from a pin."
 [[extra.kroky]]
 nadpis = "Run."
-text = "Switches and buttons change the inputs, LEDs and displays show the result. Wires carrying logic 1 light up."
+text = "F5 starts the simulation, switches and buttons change the inputs, LEDs and displays show the result. Wires carrying logic 1 light up."
 [[extra.kroky]]
 nadpis = "Verify."
 text = "The timing diagram shows the signals, the truth table is computed automatically."

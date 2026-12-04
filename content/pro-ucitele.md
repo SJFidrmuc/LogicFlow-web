@@ -28,6 +28,14 @@ Krokování po taktech, časový diagram a hodnoty X a Z ukazují děje, které 
 Celý projekt včetně podobvodů je v jednom souboru `.logicflow`, který žák odešle například přes Teams nebo Classroom.
 {% end %}
 
+{% karta(nadpis="Simulace se schématu nedotkne", ikona="tabulka") %}
+V režimu simulace (F5) je schéma zamčené jako v DigitalWorks – žák ho při zkoušení omylem nerozbije.
+{% end %}
+
+{% karta(nadpis="Obrázky do pracovních listů", ikona="bez-instalace") %}
+Schéma se uloží jako PNG nebo SVG ve světlém vzhledu, nebo se zkopíruje rovnou do Wordu. Pravdivostní tabulka jde zkopírovat jako text.
+{% end %}
+
 </div>
 
 ## Nasazení v učebně
@@ -36,6 +44,9 @@ Celý projekt včetně podobvodů je v jednom souboru `.logicflow`, který žák
 - **Varování Windows:** dokud program není podepsaný, může ho správce sítě povolit pro všechny počítače najednou.
 - **Raspberry Pi:** běží na Raspberry Pi 4 a 5 s 64bitovým Raspberry Pi OS, takže jde vybavit levnou učebnu nebo laboratoř.
 - **Jazyk a značky:** program se při prvním spuštění nastaví podle systému (česky v českém a slovenském prostředí), ručně se přepne v nabídce Zobrazit.
+- **Sdílené knihovny pro třídu:** v Nastavení přidáte sdílenou složku (síťový disk, OneDrive) – prvky, které do ní uložíte, mají žáci hned v Knihovně součástek; složku jde nastavit jen pro čtení.
+- **Světlý motiv na projektor:** Zobrazit → Motiv → Světlý.
+- **Aktualizace:** program jednou denně zjistí, zda je nová verze (nic neodesílá); v učebně jde kontrolu vypnout v Nastavení.
 
 ## Jak ho používám v hodinách
 
@@ -68,11 +79,13 @@ Hotová řešení a zadání postupně přibývají v [Knihovně obvodů](@/knih
 
 ## Co se pro školy chystá
 
-- **Knihovny prvků:** vestavěná výuková knihovna, osobní knihovny a sdílené složky pro celou třídu.
 - **Edice Škola:** nastavení učebny se zamykáním a školní knihovny (učitelská a výměnná složka třídy).
-- **Obvody řady 74xx** jako hotová knihovna, příručka a vzorové úlohy.
+- **Sběrnice** a **rozvinutí schématu** až na hradla – žáci uvidí, z čeho se blok skládá.
+- **Paměti, maticová klávesnice a LED matice** pro úlohy se skenováním a multiplexováním.
 - **Export do VHDL** pro navazující výuku programovatelných obvodů.
-- **Jazykové balíčky,** například ukrajinština nebo slovenština.
+- **Obvody řady 74xx a CMOS 4000** v pouzdrech s vývody podle katalogu – příprava na zapojování na nepájivém poli.
+
+Jazykové balíčky (například ukrajinština nebo slovenština) jsou od verze 0.4 hotové – překlad je jeden textový soubor a šablonu vytvoří program. Pokud byste chtěli program přeložit, ozvěte se.
 
 Ve které verzi co vyjde, ukazuje [plán vývoje](@/vyvoj.md).
 

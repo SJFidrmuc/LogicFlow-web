@@ -18,3 +18,5 @@ Download the file for your system, unpack it and run the program. The button bel
 - **Linux and Raspberry Pi:** `tar -xzf LogicFlow-…tar.gz` and run `./logicflow`. Raspberry Pi 4 or 5 needs the 64-bit Raspberry Pi OS.
 
 Phones and tablets are not supported yet; a web version is planned around version 1.0.
+
+Since version 0.4 the program checks once a day whether a new version is available (can be turned off in Settings). Older versions for all systems are in the [version archive](https://sjfidrmuc.github.io/LogicFlow/vydani/).

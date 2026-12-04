@@ -42,5 +42,7 @@ Podepsaná verze je v plánu.
 
 - **Telefon a tablet:** zatím nejsou podporované, webová verze je v plánu kolem verze 1.0.
 - **Ve škole:** jak program nasadit na všechny počítače v učebně, najdete na stránce [Pro učitele](@/pro-ucitele.md).
-- **Průběžné sestavení:** novinky z vývoje si můžete vyzkoušet v [předběžném vydání z větve main](https://github.com/SJFidrmuc/LogicFlow/releases). Není určené do výuky.
+- **Aktualizace:** od verze 0.4 program sám jednou denně zjistí, zda vyšla nová verze, a nabídne stažení (vypíná se v Nastavení).
+- **Starší verze:** všechna vydání pro všechny systémy jsou v [archivu verzí](https://sjfidrmuc.github.io/LogicFlow/vydani/).
+- **Průběžné sestavení:** novinky z vývoje si můžete vyzkoušet v [předběžném vydání z větve main](https://github.com/SJFidrmuc/LogicFlow/releases/tag/prubezne). Není určené do výuky.
 - **Zdrojový kód:** program si můžete sestavit i sami, postup je v [README na GitHubu](https://github.com/SJFidrmuc/LogicFlow#readme).
